@@ -240,6 +240,25 @@
                                                         }
                         });
 
+gallery.addEventListener("click", function (event)
+{
+        if (event.target.classList.contains("piece"))
+        {
+                const figure = event.target.parentElement;
 
+                        if (figure.classList.contains("active"))
+                        {
+
+                                const number = Array.from(gallery.children).index0f(figure);
+
+                                showDrawing(number);
+                                viewer.classList.add("open");
+                        }
+                        else
+                        {
+                                figure.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                        }
+        }
+});
 
 
