@@ -1275,3 +1275,28 @@ body.leaving
                                     border: 1px solid var(--text);
         }
     }
+
+
+    .ring-label
+    {
+        position: absolute;
+            left: 50%;
+                bottom: -1.4rem;
+                    transform: translate(-50%);
+                        margin: 0;
+                            white-space: nowrap;
+                                font-family: var(--font-label);
+                                    font-size: 0.65rem;
+                                    letter-spacing: 0.1rem;
+                                    text-transform: uppercase;
+                                    opacity: 0;
+                                    pointer-events: none;
+                                    transition: opacity 0.3s ease;
+    }
+    
+
+    .ring-label.show
+    {
+        opacity: 1;
+        s
+    }

@@ -138,7 +138,7 @@ function openMenu()
                                     {
                                         event.preventDefault();    //stop the jump asap
 
-                                            document.body.classList.add("Leaving");
+                                            document.body.classList.add("leaving");
 
                                         setTimeout(function ()
                                     {
@@ -165,35 +165,60 @@ function openMenu()
 
                 if (ring)
                 {
-                    const ringPictures = ring.querySelectorAll("img");
+                    // the ring: hover or tap a drawing and it grows, and its title shows
+const ring = document.querySelector(".ring");
 
-                        function resumeRing()
-                        {
-                            ring.classList.remove("paused");
+if (ring)
+{
+    const ringPictures = ring.querySelectorAll("img");
 
-                            ringPictures.forEach(function (picture)
-                        
-                        {
-                                picture.classList.remove("picked");
-                        });
+   
+    const ringLabel = document.createElement("p");
+    ringLabel.className = "ring-label";
+    ring.appendChild(ringLabel);
 
-                        }
+  
+    function resumeRing()
+    {
+        ring.classList.remove("paused");
+        ringLabel.classList.remove("show");
 
-                    ringPictures.forEach(function (picture)
-                {
-                        picture.addEventListener("click", function (event)
-                    {
+        ringPictures.forEach(function (picture)
+        {
+            picture.classList.remove("picked");
+        });
+    }
 
-                            event.stopPropagation();
-                                resumeRing();
-                                    picture.classList.add("picked");
-                                        ring.classList.add("paused");
-                    });
-                });
+    ringPictures.forEach(function (picture)
+    {
+       
+        picture.addEventListener("mouseenter", function ()
+        {
+            ringLabel.textContent = picture.alt;
+            ringLabel.classList.add("show");
+        });
 
-                    document.addEventListener("click", resumeRing);
-            }
+        picture.addEventListener("mouseleave", function ()
+        {
+            ringLabel.classList.remove("show");
+        });
 
+
+        picture.addEventListener("click", function (event)
+        {
+            event.stopPropagation();   // so this tap doesn't count as a tap somewhere else
+            resumeRing();
+            picture.classList.add("picked");
+            ring.classList.add("paused");
+
+            ringLabel.textContent = picture.alt;
+            ringLabel.classList.add("show");
+        });
+    });
+
+   
+    document.addEventListener("click", resumeRing);
+}
 
             const allChapters = document.querySelectorAll(".chapter");
 
