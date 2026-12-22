@@ -1298,5 +1298,13 @@ body.leaving
     .ring-label.show
     {
         opacity: 1;
-        s
+        
+    }
+
+    @media (hover: hover)
+    {
+        .gallery .work:hover{
+            opacity: 1;
+            cursor: pointer;
+        }
     }
