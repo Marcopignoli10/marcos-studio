@@ -161,11 +161,8 @@ function openMenu()
     
         
 
-            const ring = document.querySelector(".ring");
 
-                if (ring)
-                {
-                    // the ring: hover or tap a drawing and it grows, and its title shows
+                    
 const ring = document.querySelector(".ring");
 
 if (ring)
@@ -237,3 +234,4 @@ if (ring)
                 {
                         chapterWatcher.observe(chapter);
                 });
+            
