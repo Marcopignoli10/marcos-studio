@@ -152,19 +152,6 @@
                                                 }
 
 
-        gallery.addEventListener("click", function (event)
-{
-        if (event.target.classList.contains("piece"))
-        {
-                const figure = event.target.parentElement;
-
-                const number = Array.from(gallery.children).indexOf(figure);
-
-                        showDrawing(number);
-                                viewer.classList.add("open");
-        }
-});
-
 
                 const viewerLeft = document.createElement("button");
                         viewerLeft.className = "viewer-arrow viewer-left";
@@ -215,30 +202,41 @@
 
         
         
-                        document.addEventListener("keydown", function (event)
+                        // keyboard: arrow keys slide the row, and also flip through the big view when it is open
+        document.addEventListener("keydown", function (event)
+{
+    // if the big view is closed, the arrow keys slide the row
+        if (!viewer.classList.contains("open"))
+        {
+                if (event.key === "ArrowLeft")
+                {
+                        gallery.scrollBy({ left: -gallery.clientWidth * 0.75, behavior: "smooth" });
+                }
+
+                        if (event.key === "ArrowRight")
                         {
-                                if (!viewer.classList.contains("open"))  //keyboard arrow accessibility
-                                {
-                                        return;
-                                }
+                                gallery.scrollBy({ left: gallery.clientWidth * 0.75, behavior: "smooth" });
+                         }
 
-                                        if (event.key === "Escape")
-                                        {
-                                                closeViewer();
+                                return;   // nothing else to do while the big view is closed
+                        }
 
-                                        }
+    // from here on the big view is open
+        if (event.key === "Escape")
+        {
+                closeViewer();
+        }
 
-                                                if (event.key === "ArrowLeft" && viewerIndex > 0)
-                                                {
-                                                        showDrawing(viewerIndex - 1);
+                if (event.key === "ArrowLeft" && viewerIndex > 0)
+                {
+                        showDrawing(viewerIndex - 1);
+                        }
 
-                                                }
-
-                                                        if (event.key === "ArrowRight" && viewerIndex < gallery.children.length - 1)
-                                                        {
-                                                                showDrawing(viewerIndex + 1);
-                                                        }
-                        });
+        if (event.key === "ArrowRight" && viewerIndex < gallery.children.length - 1)
+        {
+                showDrawing(viewerIndex + 1);
+        }
+});
 
 gallery.addEventListener("click", function (event)
 {
@@ -249,7 +247,7 @@ gallery.addEventListener("click", function (event)
                         if (figure.classList.contains("active"))
                         {
 
-                                const number = Array.from(gallery.children).index0f(figure);
+                                const number = Array.from(gallery.children).indexOf(figure);
 
                                 showDrawing(number);
                                 viewer.classList.add("open");
