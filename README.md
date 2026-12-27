@@ -30,16 +30,23 @@ The about page: Initially i didn't want to make this due to time, but after some
 
 ## What works
 
-(i will write this next)
+1. Home: the ring of drawings moves on its own, the title fades in and hovering over a drawing, or tapping it with a mobile device shows its title and pauses the ring.
+2. Menu: The three lines in the corner of the screen opens a full screen menu on every page, and it closes with the X, the Esc key or by picking a link.
+3. Page fades: four panels with a cover drawing each. On a computer they sit in a row and the one under the mouse lifts up and on a mobile device it sits in a 2 by 2 grid.
+4. Fantasy, Portraits and Digital Art: te drawings are positioned in a sideways row where the middle one is the biggest. By using the arrow, the arrow keys or swipe, and a ounter and a red progress line show where you are. Clicking a side drawing slides it to the middle.
+5. Big drawing view : clicking the middle sketch opens it large with its title, year and materials. I added arrows to flip through the drawings, a zoom button for full screen on computers, and it can be closed with the X or Esc.
+6. Evolution Hall: my drawings from 2020 to 2026 along a timeline, split into four chapters, with a short story for each one. On a desktop it scrolls sideways with a counter, a progress line and a red active year, and on mobile it has the traditional scroll down.
+7. Phones and settings: the site works on a phone and when "reduced motion" is switched 'on' the animation calm down or basically stop.
+8. Testing: I have checked it with the keyboard, slow connection and fast, with reduced motion switched on, and on both computer and mobile device.
 
 ## What is still in progress
 
-(i will write this next)
+
 
 ## Technologies used
 
 1. HTML, CSS and JavaScript, with no frameworks.
-2. A data.json file that holds the drawings for each room.
+2. A data.json file which holds the drawings for each room.
 3. Fonts: Inter and Michroma from Google Fonts, and Chillax from Fontshare.
 4. Images compressed to WebP with Squoosh and XnConvert.
 5. VS Code with Live Server for building and testing.
