@@ -260,3 +260,12 @@ gallery.addEventListener("click", function (event)
 });
 
 
+gallery.addEventListener("wheel", function (event)
+{
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX))
+        {
+                event.preventDefault();
+                gallery.scrollLeft += event.deltaY;
+        }
+
+}, { passive: false });
