@@ -235,3 +235,14 @@ if (ring)
                         chapterWatcher.observe(chapter);
                 });
             
+        if (timeline)
+        {
+            timeline.addEventListener("wheel", function (event)
+        {
+                if (window.innerWidth >= 768 && Math.abs(event.deltaY) > Math.abs(event.deltaX))
+                {
+                        event.preventDefault();         
+                        timeline.scrollLeft += event.deltaY;
+                }
+        }, {passive: false});
+        }
