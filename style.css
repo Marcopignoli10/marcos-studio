@@ -1308,3 +1308,15 @@ body.leaving
             cursor: pointer;
         }
     }
+
+    .chapter{
+        min-height: 100vh;
+    }
+
+    @media (min-width: 768px)
+    {
+        .chapter{
+            flex: 0 0 100vw;
+            min-height: 80vh;
+        }
+    }
