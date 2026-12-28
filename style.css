@@ -768,7 +768,9 @@ h1 {
 
                                 transition: none;
                     }
-
+.panel{
+    animation: none;
+}
                         body
                         {
                             animation: none;
@@ -1357,4 +1359,27 @@ body.leaving
                 .entry::before{
                         top: calc(var(--picture-height) + 0.9rem - 5px);
                 }
+    }
+
+    .panel
+    {
+        animation: panelrise 0.6s ease backwards;
+    }
+
+    .panel.panel:nth-child(1) { animation-delay: 0.2s; }
+
+    .panel.panel:nth-child(2) { animation-delay: 0.4s; }
+
+    .panel.panel:nth-child(3) { animation-delay: 0.6s; }
+
+    .panel.panel:nth-child(4) { animation-delay: 0.8s; }
+
+    @keyframes panelrise
+    {
+        from
+        {
+                opacity: 0;
+
+                transform: translateY(40px);
+        }
     }
