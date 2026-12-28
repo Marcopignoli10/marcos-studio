@@ -174,7 +174,30 @@ if (ring)
     ringLabel.className = "ring-label";
     ring.appendChild(ringLabel);
 
-  
+  const ringViewer = document.createElement("div");
+    ringViewer.className = "viewer";
+    ringViewer.innerHTML = '<button class="viewer-close" aria-label="Close">X</button><img class="viewer-image" src="" alt=""><p class="viewer-info"></p>';
+    document.body.appendChild(ringViewer);
+
+    const ringViewerImage = ringViewer.querySelector(".viewer-image");
+    const ringViewerInfo = ringViewer.querySelector(".viewer-info");
+    const ringViewerClose = ringViewer.querySelector(".viewer-close");
+
+    function closeRingViewer()
+    {
+        ringViewer.classList.remove("open");
+    }
+
+    ringViewerClose.addEventListener("click", closeRingViewer);
+
+    document.addEventListener("keydown", function (event)
+    {
+        if (event.key === "Escape")
+        {
+            closeRingViewer();
+        }
+    });
+
     function resumeRing()
     {
         ring.classList.remove("paused");
@@ -204,7 +227,17 @@ if (ring)
         picture.addEventListener("click", function (event)
         {
             event.stopPropagation();   // so this tap doesn't count as a tap somewhere else
-            resumeRing();
+            
+            if (picture.classList.contains("picked"))
+            {
+                ringViewerImage.src = picture.src;
+                ringViewerImage.alt = picture.alt;
+                ringViewerInfo.textContent = picture.alt;
+                ringViewer.classList.add("open");
+                return;
+            }
+
+                resumeRing();
             picture.classList.add("picked");
             ring.classList.add("paused");
 
