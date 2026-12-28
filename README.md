@@ -40,7 +40,8 @@ The about page: Initially i didn't want to make this due to time, but after some
 8. Testing: I have checked it with the keyboard, slow connection and fast, with reduced motion switched on, and on both computer and mobile device.
 
 ## What is still in progress
-
+1. Digital Art has fewer drawings than the other rooms. I plan on adding more but that would be when i create new digital pieces as i am still new to digital art.
+2. The counter and progress line in the Evolution room only show on computers. On phones the timeline scrolls down instead.
 
 
 ## Technologies used
