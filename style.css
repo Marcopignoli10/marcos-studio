@@ -1387,3 +1387,9 @@ body.leaving
                 transform: translateY(40px);
         }
     }
+
+    .enter-btn:active
+    {
+        background-color: var(--text);
+        color: var(--bg);
+    }

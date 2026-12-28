@@ -279,3 +279,5 @@ if (ring)
                 }
         }, {passive: false});
         }
+
+        document.addEventListener("touchstart", function () {}, true);
