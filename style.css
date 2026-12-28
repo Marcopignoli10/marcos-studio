@@ -1136,10 +1136,14 @@ body.leaving
                                                 .menu.open a:nth-child(7) { transition-delay: 0.7s; }
 
         .rooms h1
-        {
-            opacity: 0;
-                animation: titlefade 1s ease forwards;
-        }
+                                            {
+                                                animation: roomstitle 1.2s ease 0.4s backwards;
+                                            }
+
+                                            @keyframes roomstitle
+                                            {
+                                                from { opacity: 0; }
+                                            }
 
 
             .ring.paused .spin
