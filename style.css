@@ -1320,3 +1320,41 @@ body.leaving
             min-height: 80vh;
         }
     }
+
+    @media (min-width: 768px)
+    {
+        .timeline
+        {
+            --picture-height: 42vh;
+
+            background-position: 0 calc(2rem + var(--picture-height) + 0.9rem);
+
+        }
+        .entry{
+            padding-top: 0;
+        }
+
+        .entry .piece
+        {
+            order: 1;
+            width: 100%;
+            height: var(--picture-height);
+            max-height: none;
+            object-fit: contain;
+            object-position: left bottom;
+            margin-bottom: 1rem;
+        }
+
+        .entry .year{
+            order: 2;
+        }
+
+            .entry .story
+            {
+                order: 3;
+            }
+
+                .entry::before{
+                        top: calc(var(--picture-height) + 0.9rem - 5px);
+                }
+    }
